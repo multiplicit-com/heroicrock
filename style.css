@@ -180,6 +180,10 @@ main { width: min(1100px, 100% - 2rem); margin: 0 auto; }
 
 footer .legal { max-width: 44rem; margin: 0 auto .6rem; font-size: .72rem; opacity: .8; }
 footer .about { max-width: 40rem; margin: 0 auto .75rem; }
+footer .yt { margin: 0 auto 1rem; }
+footer .yt a { display: inline-flex; align-items: center; gap: .45rem; color: var(--muted); text-decoration: none; transition: color .2s; }
+footer .yt a:hover, footer .yt a:focus-visible { color: var(--text); }
+footer .yt a:hover svg rect, footer .yt a:focus-visible svg rect { fill: #ff0033; }
 footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 2rem 1rem 3rem; }
 
 @media (prefers-reduced-motion: reduce) {

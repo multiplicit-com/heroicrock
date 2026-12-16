@@ -3,10 +3,21 @@
 A static, zero-maintenance site for the Heroic Rock YouTube playlist, hosted on GitHub Pages.
 
 - **Player:** embeds the whole playlist (`youtube-nocookie.com`), so every song is always there.
-- **Video grid:** `videos.json` is refreshed weekly by a GitHub Action from the playlist's public RSS feed
-  (no API key). The feed only lists the ~15 most recent playlist entries, so once the playlist passes 15 songs the grid becomes "Latest additions" and a note points to the full list in the player.
+- **Video grid:** `videos.json` is refreshed weekly by a GitHub Action, in playlist order. With a `YOUTUBE_API_KEY`
+  repo secret it uses the YouTube Data API and lists every song. Without one it falls back to the playlist's public
+  RSS feed, which only has the first ~15 entries; then a long playlist's grid becomes "Latest additions" with a note
+  pointing to the full list in the player.
 - **Extras:** shuffle (press `S`), full screen (press `F`), shareable links (`heroicrock.com/#v=VIDEO_ID`).
   A search box is built in but switched off; set `SHOW_SEARCH = true` at the top of `app.js` to turn it on.
+
+## YouTube API key (optional, free)
+
+1. In [Google Cloud console](https://console.cloud.google.com/), create a project (any name).
+2. APIs & Services → Library → enable **YouTube Data API v3**.
+3. APIs & Services → Credentials → Create credentials → API key. Edit it and, under API restrictions, restrict it to YouTube Data API v3.
+4. In this repo: Settings → Secrets and variables → Actions → New repository secret, name `YOUTUBE_API_KEY`, paste the key.
+
+Each weekly run uses a handful of the free 10,000 daily quota units. No billing needed.
 
 ## SEO
 
@@ -19,7 +30,7 @@ Edit `playlistId` in `site.json` and `PLAYLIST` in `app.js`.
 
 ## Running the refresh by hand
 
-Actions tab → "Refresh playlist and deploy" → Run workflow. Locally: `node scripts/update-videos.mjs` (Node 18+).
+Actions tab → "Refresh playlist and deploy" → Run workflow. Locally: `node scripts/update-videos.mjs` (Node 18+), with `YOUTUBE_API_KEY=...` in front for the full list.
 
 ## DNS
 

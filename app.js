@@ -3,7 +3,7 @@
   const EMBED = "https://www.youtube-nocookie.com/embed/"; // privacy-enhanced mode: no cookies until play
   // Set to true to show the search box above the song grid (handy once the playlist grows).
   const SHOW_SEARCH = false;
-  // YouTube's feed lists at most this many songs, so beyond it the grid is only the newest ones.
+  // Without an API key YouTube's feed lists at most this many songs, so the grid may be partial.
   const FEED_LIMIT = 15;
 
   const $ = (id) => document.getElementById(id);
@@ -82,7 +82,7 @@
       shuffleBtn.hidden = false;
       if (data.updated) $("updated").textContent = `playlist refreshed ${new Date(data.updated).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}`;
       search.hidden = !SHOW_SEARCH;
-      if (videos.length >= FEED_LIMIT) {
+      if (!data.complete && videos.length >= FEED_LIMIT) {
         $("grid-title").textContent = "Latest additions";
         $("feed-note").hidden = false;
       } else {

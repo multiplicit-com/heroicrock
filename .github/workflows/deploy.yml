@@ -27,8 +27,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Pull latest videos from the playlist RSS feed
+      - name: Pull latest videos from the playlist
         run: node scripts/update-videos.mjs
+        env:
+          # Optional repo secret. With it the whole playlist is listed; without it, the
+          # RSS feed's first ~15 songs.
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         continue-on-error: true # a feed hiccup should never break the site
 
       - name: Bake songs and SEO tags into the page

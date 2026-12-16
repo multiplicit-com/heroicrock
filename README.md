@@ -3,8 +3,10 @@
 A static, zero-maintenance site for the Heroic Rock YouTube playlist, hosted on GitHub Pages.
 
 - **Player:** embeds the whole playlist (`youtube-nocookie.com`), so every song is always there.
-- **Video grid:** `videos.json` is refreshed weekly by a GitHub Action from the playlist's public RSS feed
-  (no API key). The feed only lists the ~15 most recent playlist entries, so once the playlist passes 15 songs the grid becomes "Latest additions" and a note points to the full list in the player.
+- **Video grid:** `videos.json` is refreshed weekly by a GitHub Action with every song, in playlist order, read
+  from the public playlist page (no API key or account). If YouTube changes that page and it can't be read, the
+  last full list is kept; failing that, the public RSS feed is used, which only has the first ~15 songs, and the
+  grid becomes "Latest additions" with a note pointing to the full list in the player.
 - **Extras:** shuffle (press `S`), full screen (press `F`), shareable links (`heroicrock.com/#v=VIDEO_ID`).
   A search box is built in but switched off; set `SHOW_SEARCH = true` at the top of `app.js` to turn it on.
 

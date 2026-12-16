@@ -27,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Pull latest videos from the playlist RSS feed
+      - name: Pull latest videos from the playlist
         run: node scripts/update-videos.mjs
         continue-on-error: true # a feed hiccup should never break the site
 

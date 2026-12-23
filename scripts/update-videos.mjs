@@ -58,48 +58,84 @@ if (unchanged) {
 
 // --- 1. Public playlist page ---
 async function fromPlaylistPage() {
-  const res = await get(`https://www.youtube.com/playlist?list=${playlistId}&hl=en&gl=GB`);
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
-  const html = await res.text();
-  const json = html.match(/ytInitialData\s*=\s*(\{[\s\S]+?\});\s*<\/script>/);
-  if (!json) throw new Error("no ytInitialData on the page (consent or bot-check page?)");
-  const initial = JSON.parse(json[1]);
-  const clientVersion = (html.match(/"INNERTUBE_CLIENT_VERSION":"([^"]+)"/) || [])[1] || "2.20241201.00.00";
-  const apiKey = (html.match(/"INNERTUBE_API_KEY":"([^"]+)"/) || [])[1]; // YouTube's own public web key, not ours
+  // Way in #1: the playlist page itself (tried twice, as YouTube sometimes serves it without the list).
+  let cfg = { clientVersion: "2.20241201.00.00" };
+  let first = null;
+  for (let attempt = 1; attempt <= 2 && !first; attempt++) {
+    try {
+      const res = await get(`https://www.youtube.com/playlist?list=${playlistId}&hl=en&gl=GB`);
+      if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+      const html = await res.text();
+      cfg = {
+        clientVersion: (html.match(/"INNERTUBE_CLIENT_VERSION":"([^"]+)"/) || [])[1] || cfg.clientVersion,
+        apiKey: (html.match(/"INNERTUBE_API_KEY":"([^"]+)"/) || [])[1], // YouTube's own public web key, not ours
+        visitorData: (html.match(/"VISITOR_DATA":"([^"]+)"/) || [])[1],
+      };
+      const json = html.match(/ytInitialData"?\]?\s*=\s*(\{[\s\S]+?\});\s*<\/script>/);
+      if (!json) throw new Error(`no ytInitialData (page title: ${(html.match(/<title>([^<]*)/) || [])[1] || "none"})`);
+      const data = JSON.parse(json[1]);
+      if (scan(data).rows.length) first = data;
+      else console.error(`Playlist page attempt ${attempt} had no songs. ${describe(data)}`);
+    } catch (e) {
+      console.error(`Playlist page attempt ${attempt} failed: ${e.message}`);
+    }
+  }
 
-  const title = initial?.metadata?.playlistMetadataRenderer?.title || "";
+  // Way in #2: the same request the page's own script makes.
+  if (!first) {
+    const data = await browse({ browseId: `VL${playlistId}` }, cfg);
+    if (!scan(data).rows.length) throw new Error(`browse request had no songs either. ${describe(data)}`);
+    first = data;
+  }
+
+  const title = first?.metadata?.playlistMetadataRenderer?.title || first?.header?.playlistHeaderRenderer?.title?.simpleText || "";
   const videos = [];
   const seen = new Set();
-  let { items, token } = scan(initial);
+  let rawCount = 0;
+  let { rows, token } = scan(first);
   for (let pages = 0; ; pages++) {
-    for (const r of items) {
-      if (seen.has(r.videoId)) continue;
-      seen.add(r.videoId);
-      const channel = text(r.shortBylineText);
-      if (r.isPlayable === false || !channel) continue; // deleted or private
-      videos.push({ id: r.videoId, title: text(r.title), channel });
+    for (const r of rows) {
+      if (seen.has(r.id)) continue;
+      seen.add(r.id);
+      rawCount++;
+      if (r.playable === false || /^\[(private|deleted) video\]$/i.test(r.title)) continue;
+      videos.push({ id: r.id, title: r.title, channel: r.channel });
     }
     if (!token || pages >= 50) break;
-    const more = await get(`https://www.youtube.com/youtubei/v1/browse?prettyPrint=false${apiKey ? `&key=${apiKey}` : ""}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ context: { client: { clientName: "WEB", clientVersion, hl: "en", gl: "GB" } }, continuation: token }),
-    });
-    if (!more.ok) throw new Error(`continuation ${more.status} ${more.statusText}`);
-    ({ items, token } = scan(await more.json()));
+    ({ rows, token } = scan(await browse({ continuation: token }, cfg)));
   }
-  console.log(`Playlist page: ${videos.length} playable videos.`);
+  console.log(`Playlist page: ${rawCount} entries, ${videos.length} playable.`);
   return { title, videos };
 }
 
-// Walks YouTube's JSON in document order, collecting playlist rows and the "load more" token.
+async function browse(body, cfg) {
+  const res = await get(`https://www.youtube.com/youtubei/v1/browse?prettyPrint=false${cfg.apiKey ? `&key=${cfg.apiKey}` : ""}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-YouTube-Client-Name": "1", "X-YouTube-Client-Version": cfg.clientVersion },
+    body: JSON.stringify({ context: { client: { clientName: "WEB", clientVersion: cfg.clientVersion, hl: "en", gl: "GB", visitorData: cfg.visitorData } }, ...body }),
+  });
+  if (!res.ok) throw new Error(`browse request ${res.status} ${res.statusText}`);
+  return res.json();
+}
+
+// Walks YouTube's JSON in document order, collecting song rows (in any of the layouts YouTube
+// has used for playlists) and the "load more" token.
 function scan(node) {
-  const items = [];
+  const rows = [];
   let token = "";
   (function walk(n) {
     if (!n || typeof n !== "object") return;
     if (Array.isArray(n)) return n.forEach(walk);
-    if (n.playlistVideoRenderer?.videoId) return void items.push(n.playlistVideoRenderer);
+    const r = n.playlistVideoRenderer || n.playlistPanelVideoRenderer;
+    if (r?.videoId) {
+      return void rows.push({ id: r.videoId, title: text(r.title), channel: text(r.shortBylineText) || text(r.ownerText), playable: r.isPlayable });
+    }
+    const l = n.lockupViewModel;
+    if (l?.contentId && l.contentType === "LOCKUP_CONTENT_TYPE_VIDEO") {
+      const meta = l.metadata?.lockupMetadataViewModel;
+      const channel = meta?.metadata?.contentMetadataViewModel?.metadataRows?.[0]?.metadataParts?.[0]?.text?.content || "";
+      return void rows.push({ id: l.contentId, title: meta?.title?.content || "", channel });
+    }
     if (n.continuationItemRenderer) {
       const found = JSON.stringify(n.continuationItemRenderer).match(/"token":"([^"]+)"/);
       if (found) token = found[1];
@@ -107,12 +143,29 @@ function scan(node) {
     }
     for (const v of Object.values(n)) walk(v);
   })(node);
-  return { items, token };
+  return { rows, token };
+}
+
+// One log line about a response with no songs, so a weekly run's log says what YouTube sent instead.
+function describe(data) {
+  const counts = {};
+  const alerts = [];
+  (function walk(n) {
+    if (!n || typeof n !== "object") return;
+    for (const [k, v] of Object.entries(n)) {
+      if (/(Renderer|ViewModel)$/.test(k)) counts[k] = (counts[k] || 0) + 1;
+      if (/^alert/i.test(k) || k === "alertWithButtonRenderer") alerts.push(text(v?.text) || "");
+      walk(v);
+    }
+  })(data);
+  const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 15).map(([k, c]) => `${k}:${c}`).join(" ");
+  return `Top-level: ${Object.keys(data || {}).join(",")}. Alerts: ${alerts.filter(Boolean).join(" | ") || "none"}. Parts: ${top}`;
 }
 
 function text(t) {
   if (!t) return "";
-  return (t.simpleText ?? (t.runs || []).map((r) => r.text).join("")).trim();
+  if (typeof t === "string") return t.trim();
+  return (t.simpleText ?? t.content ?? (t.runs || []).map((r) => r.text).join("")).trim();
 }
 
 // Upload dates for songs we haven't seen before, from each video's own page (a few at a time).

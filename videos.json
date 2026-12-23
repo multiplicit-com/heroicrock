@@ -1,7 +1,7 @@
 {
   "playlistId": "PL4VCJB1SddC5PD1Tb29bBtH06Xur5RAn9",
   "playlistTitle": "The Heroic Rock Playlist",
-  "complete": false,
+  "complete": true,
   "videos": [
     {
       "id": "BUt_7TQCWtU",
@@ -27,9 +27,16 @@
     {
       "id": "o-0lAhnoDlU",
       "title": "Aerosmith - Eat The Rich (Official Music Video)",
-      "channel": "AerosmithVEVO",
+      "channel": "Aerosmith",
       "published": "2009-06-17T05:23:08+00:00",
       "description": "REMASTERED IN HD!\nListen to more from Aerosmith: https://lnk.to/AeroBestOf\nExplore the incredible history of Aerosmith here: https://www.udiscovermusic.com/artists/aerosmith/\n\nStream a playlist of their biggest tracks: http://playlists.udiscovermusic.com/playlist/aerosmith-best-of\n\nExperience Aerosmith on Vinyl LP:\nhttps://lnk.to/tLBN1\n\nFollow Aerosmith\nhttps://www.facebook.com/aerosmith/\nhttps://"
+    },
+    {
+      "id": "ugezIlOgdLo",
+      "title": "SAXON - Forever Free",
+      "channel": "Thergothon1",
+      "published": "2019-10-09T20:48:46+00:00",
+      "description": "Take me where the eagles fly\nLet me drive along the open road\nBreak away the chains that bind you\nNow you're free to make it your own\nFeel the engines burning hot\nPounding out the sound\nA free man proud\n\nForever free, riding with the wind in your hair\nForever free, forever free\n\nTake me where the four winds blow\nLet me see the magic in your eyes\nJust take the shackles from your soul\nImagination so"
     },
     {
       "id": "MV0F_XiR48Q",
@@ -55,21 +62,21 @@
     {
       "id": "Rbm6GXllBiw",
       "title": "Guns N' Roses - Paradise City (Official Music Video)",
-      "channel": "GunsNRosesVEVO",
+      "channel": "Guns N' Roses",
       "published": "2009-12-25T08:41:50+00:00",
       "description": "Official Music Video for \"Paradise City\" performed by Guns N' Roses from their debut album, 'Appetite for Destruction.' Featured in Thor: Love and Thunder. \n\n#AppetiteForDestruction: The Debut Album, Remastered and Expanded. Available now as Box Set, Super Deluxe, Double LP, and Double CD here: https://lnk.to/AppetiteForDestructionYD/gnrstore \n\nApple Music: https://lnk.to/AppetiteForDestructionYD/"
     },
     {
       "id": "xRQnJyP77tY",
       "title": "AC/DC - Shoot To Thrill (Iron Man 2 Version)",
-      "channel": "acdcVEVO",
+      "channel": "AC/DC",
       "published": "2010-01-28T20:49:46+00:00",
       "description": "\"Shoot to Thrill\" by AC/DC (Iron Man 2 Version)\nListen to AC/DC: https://ACDC.lnk.to/listenYD \n\nWin 2 tickets to see AC/DC during the U.S. leg of the #PowerUpTour! Flights + hotel included. \n⚡️ https://acdc.lnk.to/PWRUPUSTicketGiveawayID\n\nSubscribe to AC/DC on YouTube: https://ACDC.lnk.to/subscribeYD\n\nFollow AC/DC: \nFacebook: https://ACDC.lnk.to/followFI \nTwitter: https://ACDC.lnk.to/followTI \nIns"
     },
     {
       "id": "oG6fayQBm9w",
       "title": "Lou Reed - Walk on the Wild Side (Official Audio)",
-      "channel": "LouReedVEVO",
+      "channel": "Lou Reed",
       "published": "2013-11-27T04:12:48+00:00",
       "description": "Official Audio for ”Walk on the Wild Side” by Lou Reed\nListen to Lou Reed: https://loureed.lnk.to/listenYD\nWatch more videos by Lou Reed: https://loureed.lnk.to/listenYD/youtube\n\nCheck out his merchandise! https://loureed.lnk.to/followMr\n\nSubscribe to the official Lou Reed VEVO channel: \nhttps://loureed.lnk.to/subscribeYD\n\nFollow Lou Reed \nFacebook: https://loureed.lnk.to/followFI\nInstagram: https"
     },
@@ -88,12 +95,124 @@
       "description": "►We brought in Daria from Sershen & Zaritskaya to tackle the one and only \"Kickstart My Heart\" by Mötley Crüe! \n\nCheck out our collab on their channel! (KISS, \"I Was Made For Lovin' You)\n►Subscribe to Sershen & Zaritskaya:\nhttps://www.youtube.com/watch?v=loKqHFV5o2M\n\n►TEXT US FOR SOMETHING SPECIAL: +1 (602) 600-6138\n\n►WATCH US PERFORM LIVE!\nhttp://www.twitch.tv/halocene\n\n►DOWNLOAD THIS SONG!\nhttps"
     },
     {
-      "id": "nrwnwO7m0Ys",
-      "title": "Hanoi Rocks - Don't You Ever Leave Me (Official Video)",
-      "channel": "HanoiRocksVEVO",
-      "published": "2018-10-12T07:00:03+00:00",
-      "description": "Hanoi Rocks - Don't You Ever Leave Me (Official Video)\nListen On Spotify - http://smarturl.it/HanoiRocks_Spotify\nListen On Apple Music - http://smarturl.it/HanoiRocks_iTunes\nListen On Amazon- http://smarturl.it/HanoiRocks_Amazon\n\nLyrics\n\nThe nights are wearing me down\nAnd it's hard getting through the day\n'Cos I need you right now\nAnd right now you're so faraway\n\nI guess that I should have known\nT"
+      "id": "AbeOvBJZGDg",
+      "title": "Hanoi Rocks - Café Avenue (original version)",
+      "channel": "JoToft",
+      "published": "",
+      "description": ""
+    },
+    {
+      "id": "CD-E-LDc384",
+      "title": "Metallica: Enter Sandman (Official Music Video)",
+      "channel": "Metallica",
+      "published": "",
+      "description": ""
+    },
+    {
+      "id": "SwYN7mTi6HM",
+      "title": "Van Halen - Jump (Official Music Video) [HD]",
+      "channel": "Van Halen",
+      "published": "",
+      "description": ""
+    },
+    {
+      "id": "pAgnJDJN4VA",
+      "title": "AC/DC - Back In Black (Official 4K Video)",
+      "channel": "AC/DC",
+      "published": "",
+      "description": ""
+    },
+    {
+      "id": "-0kcet4aPpQ",
+      "title": "Pink Floyd - Money (Official Music Video)",
+      "channel": "Pink Floyd",
+      "published": "",
+      "description": ""
+    },
+    {
+      "id": "o1tj2zJ2Wvg",
+      "title": "Guns N' Roses - Welcome To The Jungle",
+      "channel": "Guns N' Roses",
+      "published": "",
+      "description": ""
+    },
+    {
+      "id": "v2AC41dglnM",
+      "title": "AC/DC - Thunderstruck (Official Video)",
+      "channel": "AC/DC",
+      "published": "",
+      "description": ""
+    },
+    {
+      "id": "Qq4j1LtCdww",
+      "title": "Alice Cooper - Poison",
+      "channel": "Official Alice Cooper",
+      "published": "",
+      "description": ""
+    },
+    {
+      "id": "1P17ct4e5OE",
+      "title": "Rainbow - Since You've Been Gone",
+      "channel": "Ritchie Blackmore's Rainbow",
+      "published": "",
+      "description": ""
+    },
+    {
+      "id": "btPJPFnesV4",
+      "title": "Survivor - Eye Of The Tiger (Official HD Video)",
+      "channel": "Survivor Band",
+      "published": "",
+      "description": ""
+    },
+    {
+      "id": "htgr3pvBr-I",
+      "title": "Toto - Hold The Line (Official Video)",
+      "channel": "TOTO",
+      "published": "",
+      "description": ""
+    },
+    {
+      "id": "vx2u5uUu3DE",
+      "title": "Bon Jovi - It's My Life (Official Music Video)",
+      "channel": "Bon Jovi",
+      "published": "",
+      "description": ""
+    },
+    {
+      "id": "KXw8CRapg7k",
+      "title": "Queen - We Are The Champions (Live)",
+      "channel": "Queen Official",
+      "published": "",
+      "description": ""
+    },
+    {
+      "id": "hFDcoX7s6rE",
+      "title": "Queen - I Want It All (Official Video Remastered)",
+      "channel": "Queen Official",
+      "published": "",
+      "description": ""
+    },
+    {
+      "id": "VdphvuyaV_I",
+      "title": "Billy Idol - Rebel Yell",
+      "channel": "Billy Idol",
+      "published": "",
+      "description": ""
+    },
+    {
+      "id": "-tJYN-eG1zk",
+      "title": "Queen - We Will Rock You (Official Video)",
+      "channel": "Queen Official",
+      "published": "",
+      "description": ""
+    },
+    {
+      "id": "LQUXuQ6Zd9w",
+      "title": "Black Sabbath ~ War Pigs",
+      "channel": "Gabrielle Marie",
+      "published": "",
+      "description": ""
     }
   ],
-  "updated": "2026-12-16T23:23:32.987Z"
+  "updated": "2026-12-23T18:16:33.596Z"
 }
